@@ -87,4 +87,26 @@ export async function login(req,res){
     );
 }
 
+export async function getMe(req,res){
+
+    const user = req.user
+
+    if(!user){
+        return res.status(404).json({
+            success:false,
+            message:"User not found"
+        })
+    }
+
+    return res.status(200).json({
+        success:true,
+        user:{
+            id: user._id,
+            email: user.email,
+            contact: user.contact,
+            fullname: user.fullname,
+            role: user.role,
+        }
+    })      
+}
 
