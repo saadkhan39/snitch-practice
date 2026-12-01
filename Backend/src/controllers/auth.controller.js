@@ -12,7 +12,7 @@ async function sendTokenResponse(user,res,message){
     res.cookie("token",token)
 
     return res.status(200).json({
-        message:"user registered successfully",
+        message,
         success:true,
         user:{
              id: user._id,
@@ -58,3 +58,33 @@ export async function register(req,res){
       "User registered successfully"
     );
 }
+
+export async function login(req,res){
+    const {email,password} = req.body
+
+    const user = await userModel.findOne({email})
+
+    if(!user){
+        return res.status(400).json({
+            success:false,
+            message:"Invalid email or password"
+        })
+    }
+
+    const isPasswordMatched = await user.comparePassword(password)
+
+    if(!isPasswordMatched){
+        return res.status(400).json({
+            success:false,
+            message:"Invalid email or password"
+        })
+    }   
+
+    return await sendTokenResponse(
+        user,
+        res,
+        "User logged in successfully"
+    );
+}
+
+
