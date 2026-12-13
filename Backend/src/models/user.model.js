@@ -5,20 +5,25 @@ const userSchema = new mongoose.Schema({
     fullname:{
         type:String,
         required:true,
+        trim:true,
     },
     email:{
          type:String,
         required:true,
-        unique:true
+        unique:true,
+        lowercase:true,
+        trim:true,
     },
     password:{
        type:String,
-       required:true
+       required:true,
+       select:false,
     },
     contact:{
         type:String,
         unique:true,
-        sparse:true
+        sparse:true,
+        trim:true,
     },
     role:{
         enum:["buyer","seller"],

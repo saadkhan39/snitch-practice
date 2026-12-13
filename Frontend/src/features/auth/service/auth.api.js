@@ -10,12 +10,12 @@ export const register = async ({fullname, email, password ,contact ,isSeller})=>
     return response.data;
 }
 
-export const login = async ({ email, password ,})=>{
+export const login = async ({ email, password })=>{
    const response = await api.post("/login", { email, password});
     return response.data;
 }
 
 export const getMe =async()=>{
-    const response = await api.get("/me");
+    const response = await api.get("/get-me");
     return response.data;
 }

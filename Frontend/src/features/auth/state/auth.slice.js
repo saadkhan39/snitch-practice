@@ -5,6 +5,7 @@ export const authSlice = createSlice({
     initialState: {
         user: null,
         loading: false,
+        initializing: true,
         error: null,
     },
     reducers: {
@@ -14,6 +15,9 @@ export const authSlice = createSlice({
         setLoading: (state, action) => {
             state.loading = action.payload  
         },  
+        setInitializing: (state, action) => {
+            state.initializing = action.payload
+        },
         setError: (state, action) => {
             state.error = action.payload
         }   
@@ -21,5 +25,5 @@ export const authSlice = createSlice({
     },
 })  
 
-export const {setUser, setLoading, setError} = authSlice.actions
+export const {setUser, setLoading, setInitializing, setError} = authSlice.actions
 export default authSlice.reducer
