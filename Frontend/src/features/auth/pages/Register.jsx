@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import useAuth from '../hooks/useAuth.js'
+import ContinueWithGoogle from '../components/ContinueWithGoogle.jsx'
 
 const initialFormData = {
   fullname: '',
@@ -279,8 +280,10 @@ const Register = () => {
                     ? 'Creating your account…'
                     : 'Create account'}
               </button>
+              <div className="sm:col-span-2">
+                <ContinueWithGoogle />
+              </div>
 
-              <a href="/api/auth/google">Sign in with Google</a>
             </form>
 
           </div>

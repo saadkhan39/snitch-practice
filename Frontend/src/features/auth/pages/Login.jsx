@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import useAuth from '../hooks/useAuth.js'
+import ContinueWithGoogle from '../components/ContinueWithGoogle.jsx'
 
 const Login = () => {
   const { handleLogin, loading, initializing, error } = useAuth()
@@ -182,6 +183,8 @@ const Login = () => {
               >
                 {initializing ? 'Checking your account…' : loading ? 'Signing in…' : 'Sign in'}
               </button>
+
+             <ContinueWithGoogle/> 
             </form>
 
             <p className="mt-[clamp(0.5rem,1.5svh,1.5rem)] text-center text-xs text-[#898c83]">

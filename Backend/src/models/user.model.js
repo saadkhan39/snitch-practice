@@ -15,8 +15,10 @@ const userSchema = new mongoose.Schema({
         trim:true,
     },
     password:{
-       type:String,
-         required:true,
+         type: String,
+        required: function () {
+            return !this.googleId;
+        }
     },
     contact:{
         type:String,
@@ -29,7 +31,9 @@ const userSchema = new mongoose.Schema({
         default:"buyer",
         type:String
     },
-   
+    googleId:{
+        type:String,
+    }
 })
 
 userSchema.pre("save", async function () {
