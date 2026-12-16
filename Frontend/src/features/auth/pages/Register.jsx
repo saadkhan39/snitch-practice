@@ -279,6 +279,8 @@ const Register = () => {
                     ? 'Creating your account…'
                     : 'Create account'}
               </button>
+
+              <a href="/api/auth/google">Sign in with Google</a>
             </form>
 
           </div>

@@ -5,7 +5,7 @@ import { config } from "../config/config.js";
 
 //authenticate user middleware
 export const authenticateUser = async (req, res, next) => {
-    const token = req.cookies?.token;
+    const token = req.cookies.token;
 
     if (!token) {
         return res.status(401).json({
@@ -13,25 +13,23 @@ export const authenticateUser = async (req, res, next) => {
         });
     }   
 
-    let decoded
     try {
-        decoded = jwt.verify(token, config.JWT_SECRET)
-    } catch {
+        const decoded = jwt.verify(token, config.JWT_SECRET);
+
+         const user = await userModel.findById(decoded.id);
+   
+        
+        if (!user) {
+            return res.status(401).json({ message: "Unauthorized" })
+        }
+
+        req.user = user
+        next()
+    
+    }
+    catch (err) {
+         console.log(err)
         return res.status(401).json({ message: "Unauthorized" })
     }
-
-    if (!decoded || typeof decoded !== "object" || !decoded.id) {
-        return res.status(401).json({ message: "Unauthorized" })
-    }
-
-    const user = await userModel.findById(decoded.id)
-
-    if (!user) {
-        return res.status(401).json({ message: "Unauthorized" })
-    }
-
-    req.user = user
-    next()
 }
 
-  

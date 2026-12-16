@@ -3,13 +3,7 @@ import userModel from "../models/user.model.js";
 import jwt from "jsonwebtoken"
 
 async function sendTokenResponse(user,res,message){
-    const token = jwt.sign(
-        {id:user._id},
-        config.JWT_SECRET,
-        {expiresIn:"7d"}
-    )
-
-    res.cookie("token", token)
+    setAuthCookie(user, res)
 
     return res.status(200).json({
         message,
@@ -121,3 +115,7 @@ export async function getMe(req,res){
     })      
 }
 
+export const googleAuthCallback = async (req, res) => {
+ console.log(req.user);
+  res.redirect("http://localhost:5173")
+};

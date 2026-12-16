@@ -16,8 +16,7 @@ const userSchema = new mongoose.Schema({
     },
     password:{
        type:String,
-       required:true,
-       select:false,
+         required:true,
     },
     contact:{
         type:String,
@@ -29,7 +28,8 @@ const userSchema = new mongoose.Schema({
         enum:["buyer","seller"],
         default:"buyer",
         type:String
-    }
+    },
+   
 })
 
 userSchema.pre("save", async function () {

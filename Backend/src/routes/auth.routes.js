@@ -1,15 +1,29 @@
 import express from "express"
-import { register ,login ,getMe} from "../controllers/auth.controller.js"
+import { register ,login ,getMe , googleAuthCallback} from "../controllers/auth.controller.js"
 import { validateRegisterUser ,validateLoginUser } from "../validator/auth.validator.js"
 import { authenticateUser } from "../middleware/auth.middleware.js"
+import passport from "passport"
+import { config } from "../config/config.js"
 
 
-const route = express.Router()
 
-route.post("/register", validateRegisterUser, register)
+const router = express.Router()
 
-route.post("/login",validateLoginUser,login)
+router.post("/register", validateRegisterUser, register)
 
-route.get("/get-me", authenticateUser, getMe)
+router  .post("/login",validateLoginUser,login)
 
-export default route
+router.get("/get-me", authenticateUser, getMe)
+
+router.get('/google', passport.authenticate('google', {
+    scope: ['profile', 'email'],
+    session: false,
+    callbackURL: config.GOOGLE_CALLBACK_URL,
+}));
+
+router.get('/google/callback',
+  passport.authenticate('google', { session: false }),
+  googleAuthCallback
+);
+
+export default router   
