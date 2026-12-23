@@ -1,5 +1,6 @@
 import express from "express"
 import authRouter from "./routes/auth.routes.js"
+import productRouter from "./routes/product.routes.js"
 import morgan from "morgan"
 import cookieParser from "cookie-parser"
 import passport from "passport"
@@ -31,5 +32,6 @@ app.get("/",(req,res)=>{
 
 
 app.use("/api/auth",authRouter)
+app.use("/api/products",productRouter)
 
 export default app 
