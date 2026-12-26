@@ -1,6 +1,7 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router-dom'
 import Login from '../features/auth/pages/Login.jsx'
 import Register from '../features/auth/pages/Register.jsx'
+import CreateProduct from '../features/products/pages/CreateProduct.jsx'
 
 export const routes = createBrowserRouter([
     {
@@ -15,5 +16,10 @@ export const routes = createBrowserRouter([
         path: "/register",
         element: <Register/>
     },
+    {
+        path: "/seller/create-product",
+        element: <CreateProduct />,
+    },
+    
    
 ]);
