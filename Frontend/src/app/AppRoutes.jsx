@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import Login from '../features/auth/pages/Login.jsx'
 import Register from '../features/auth/pages/Register.jsx'
 import CreateProduct from '../features/products/pages/CreateProduct.jsx'
+import Dashboard from '../features/products/pages/Dashboard.jsx'
 
 export const routes = createBrowserRouter([
     {
@@ -17,9 +18,16 @@ export const routes = createBrowserRouter([
         element: <Register/>
     },
     {
-        path: "/seller/create-product",
-        element: <CreateProduct />,
-    },
-    
-   
+        path: "/seller",
+       children: [
+            {
+                path: "/seller/dashboard",
+                element: <Dashboard/>
+            },
+            {
+                path: "/seller/create-product",
+                element: <CreateProduct/>
+            }
+        ]
+    }
 ]);
