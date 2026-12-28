@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import useAuth from '../hooks/useAuth.js'
 import ContinueWithGoogle from '../components/ContinueWithGoogle.jsx'
 
@@ -8,7 +8,7 @@ const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [localError, setLocalError] = useState('')
-  const [success, setSuccess] = useState(false)
+  const [redirectTo, setRedirectTo] = useState(null)
   const handleChange = (event) => {
     const { name, value } = event.target
     setFormData((current) => ({ ...current, [name]: value }))
@@ -18,7 +18,6 @@ const Login = () => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     setLocalError('')
-    setSuccess(false)
 
     if (!formData.email.trim()) {
       setLocalError('Enter your email address.')
@@ -34,7 +33,13 @@ const Login = () => {
       email: formData.email.trim(),
       password: formData.password,
     })
-    setSuccess(Boolean(result?.success))
+    if (result?.user) {
+      setRedirectTo(result.user.role === 'seller' ? '/seller/dashboard' : '/')
+    }
+  }
+
+  if (redirectTo) {
+    return <Navigate to={redirectTo} replace />
   }
 
   return (
@@ -104,21 +109,12 @@ const Login = () => {
               </p>
             )}
 
-            {error && !localError && !success && !loading && !initializing && (
+            {error && !localError && !loading && !initializing && (
               <p
                 role="alert"
                 className="mt-2 rounded-xl bg-[#fff1ed] px-3 py-2 text-xs text-[#a34332] sm:mt-4 sm:px-4 sm:py-3 sm:text-sm"
               >
                 {error}
-              </p>
-            )}
-
-            {success && (
-              <p
-                role="status"
-                className="mt-2 rounded-xl bg-[#edf3e9] px-3 py-2 text-xs text-[#43543e] sm:mt-4 sm:px-4 sm:py-3 sm:text-sm"
-              >
-                You&apos;re signed in. Welcome back.
               </p>
             )}
 
