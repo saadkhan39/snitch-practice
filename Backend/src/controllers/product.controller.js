@@ -57,3 +57,22 @@ export const getAllProducts = async (req, res) => {
         products
     });
 }       
+
+export const getProductDetails = async(req,res)=>{
+    const {id} = req.params
+
+    const product = await productModel.findById(id)
+
+    if(!product){
+        return res.status(404).json({
+            message:"product not found",
+            success:false,
+        })
+    }
+
+    return res.status(201).json({
+        message:"product details fetched succesfully",
+        success:true,
+        product
+    })
+}

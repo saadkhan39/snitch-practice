@@ -1,6 +1,6 @@
 import { useCallback } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { createProduct, getSellerProducts ,getAllProducts} from "../service/product.api"
+import { createProduct, getSellerProducts ,getAllProducts,getProductById} from "../service/product.api"
 import {
     addSellerProduct,
     setCreateError,
@@ -89,12 +89,18 @@ export const useProduct = () => {
         }
     }, [dispatch])
 
+    const handleGetProductById = useCallback(async (productId) => {
+        const data = await getProductById(productId)
+        return data.product
+    }, [])
+
     return {
         creating,
         createError,
         handleCreateProduct,
         handleGetSellerProducts,
         handleGetAllProducts,
+        handleGetProductById,
         loadingSellerProducts,
         loadingAllProducts,
         sellerProducts,

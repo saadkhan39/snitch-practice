@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useProduct } from '../hooks/useProduct'
 
 const Home = () => {
@@ -13,6 +13,8 @@ const Home = () => {
   useEffect(() => {
     handleGetAllProducts()
   }, [handleGetAllProducts])
+
+  const navigate = useNavigate()
 
   return (
     <main className="min-h-dvh bg-[#f5f4ef] text-[#242820]">
@@ -93,7 +95,7 @@ const Home = () => {
                   key={product._id}
                   className="overflow-hidden rounded-2xl border border-[#e8e8e1] bg-white shadow-[0_12px_35px_rgba(37,43,33,0.05)] sm:rounded-3xl"
                 >
-                  <div className="aspect-[4/3] bg-[#eff0e9]">
+                  <div   onClick={() => navigate(`/product/${product._id}`)} className="aspect-[4/3] bg-[#eff0e9]">
                     {imageUrl ? (
                       <img
                         src={imageUrl}
