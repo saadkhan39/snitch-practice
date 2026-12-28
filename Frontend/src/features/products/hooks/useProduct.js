@@ -1,13 +1,16 @@
 import { useCallback } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { createProduct, getSellerProducts } from "../service/product.api"
+import { createProduct, getSellerProducts ,getAllProducts} from "../service/product.api"
 import {
     addSellerProduct,
     setCreateError,
     setCreating,
     setLoadingSellerProducts,
+    setLoadingAllProducts,
     setSellerProducts,
     setSellerProductsError,
+    setAllProducts,
+    setAllProductsError,    
 } from "../state/product.slice"
 
 const getErrorMessage = (error) => {
@@ -30,8 +33,11 @@ export const useProduct = () => {
         creating,
         createError,
         loadingSellerProducts,
+        loadingAllProducts,
         sellerProducts,
         sellerProductsError,
+        allProducts,
+        allProductsError,   
     } = useSelector((state) => state.product)
 
     const handleCreateProduct = useCallback(async (formData) => {
@@ -68,13 +74,32 @@ export const useProduct = () => {
         }
     }, [dispatch])
 
+    const handleGetAllProducts = useCallback(async () => {
+        dispatch(setLoadingAllProducts(true))
+        dispatch(setAllProductsError(null))
+        try {
+            const response = await getAllProducts()
+            dispatch(setAllProducts(response.products ?? []))
+            return response
+        } catch (error) {
+            dispatch(setAllProductsError(getErrorMessage(error)))
+            return null
+        } finally {
+            dispatch(setLoadingAllProducts(false))
+        }
+    }, [dispatch])
+
     return {
         creating,
         createError,
         handleCreateProduct,
         handleGetSellerProducts,
+        handleGetAllProducts,
         loadingSellerProducts,
+        loadingAllProducts,
         sellerProducts,
         sellerProductsError,
+        allProducts,
+        allProductsError,
     }
 }
